@@ -1,0 +1,4 @@
+
+[bandit]
+exclude: /tests,/test,/.tox,/.venv,/venv,/env,/__pycache__,.pyc,/node_modules,/.git,/.mypy_cache,/.pytest_cache,/data,/uploads,/docs,/monitoring/grafana,/eval
+skips: B101,B104,B110

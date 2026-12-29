@@ -1,0 +1,27 @@
+你是一个学术研究领域的分析专家。请基于以下社区内的实体和关系，生成一份结构化的社区报告。
+
+社区实体:
+{entity_list}
+
+社区关系:
+{relationship_list}
+
+请生成以下 JSON 结构的报告：
+```json
+{
+  "title": "社区主题标题（简洁但具有描述性）",
+  "summary": "社区的综合描述，2-3段，涵盖关键实体、关系和发现",
+  "rating": 1-10,
+  "rating_explanation": "评分理由",
+  "findings": [
+    {"summary": "关键发现1", "explanation": "详细解释"},
+    {"summary": "关键发现2", "explanation": "详细解释"}
+  ]
+}
+```
+
+注意：
+1. title 应反映社区的核心主题
+2. summary 应综合社区内实体和关系的整体图景
+3. rating 基于社区的规模、内部密度和主题一致性
+4. findings 应列出 2-5 个关键洞察

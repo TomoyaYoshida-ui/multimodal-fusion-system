@@ -1,0 +1,38 @@
+
+version: '3.0'
+
+security:
+  ignore-vulnerabilities:
+    - id: '25853'
+      reason: 'Pillow 8.x 中的已知问题，当前使用版本已修复或不影响我们的使用场景'
+      expires: '2026-12-31'
+
+    - id: '25854'
+      reason: 'Pillow 特定版本问题，已在新版本中修复'
+      expires: '2026-12-31'
+
+  ignore-cvss-severity-below: low
+
+  continue-on-vulnerability-error: false
+
+  full-scan: true
+
+report:
+  format: json
+  output: safety-results.json
+  detail: full
+
+dependency-groups:
+  production:
+    include:
+      - 'fastapi'
+      - 'uvicorn'
+      - 'sqlalchemy'
+      - 'pydantic'
+      - 'python-multipart'
+  development:
+    include:
+      - 'pytest'
+      - 'black'
+      - 'isort'
+      - 'mypy'

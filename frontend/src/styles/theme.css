@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-secondary: #4d6700;
+  --color-on-tertiary-container: #828482;
+  --color-on-primary-fixed: #1c1b1b;
+  --color-on-tertiary-fixed-variant: #454745;
+  --color-primary: #000000;
+  --color-on-secondary: #ffffff;
+  --color-background: #fbf9f8;
+  --color-tertiary-container: #191c1b;
+  --color-secondary-fixed-dim: #acd54b;
+  --color-on-tertiary-fixed: #191c1b;
+  --color-primary-fixed-dim: #c8c6c5;
+  --color-on-background: #1b1c1c;
+  --color-secondary-fixed: #c7f264;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-primary-fixed-variant: #474646;
+  --color-surface-dim: #dbdad9;
+  --color-on-secondary-container: #526d00;
+  --color-tertiary-fixed: #e2e3e0;
+  --color-on-error: #ffffff;
+  --color-inverse-surface: #303031;
+  --color-on-surface-variant: #444748;
+  --color-on-primary-container: #858383;
+  --color-primary-fixed: #e5e2e1;
+  --color-surface: #fbf9f8;
+  --color-outline: #747878;
+  --color-on-secondary-fixed: #151f00;
+  --color-tertiary-fixed-dim: #c5c7c4;
+  --color-surface-container-low: #f5f3f3;
+  --color-on-error-container: #93000a;
+  --color-outline-variant: #c4c7c7;
+  --color-surface-bright: #fbf9f8;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-tertiary: #000000;
+  --color-primary-container: #1c1b1b;
+  --color-inverse-primary: #c8c6c5;
+  --color-on-tertiary: #ffffff;
+  --color-inverse-on-surface: #f2f0f0;
+  --color-surface-tint: #5f5e5e;
+  --color-surface-container-high: #e9e8e7;
+  --color-on-surface: #1b1c1c;
+  --color-on-secondary-fixed-variant: #394d00;
+  --color-surface-variant: #e4e2e2;
+  --color-on-primary: #ffffff;
+  --color-surface-container-highest: #e4e2e2;
+  --color-secondary-container: #c7f264;
+  --color-surface-container: #efeded;
+
+  --color-border: var(--color-outline-variant);
+  --color-input: var(--color-outline-variant);
+  --color-ring: var(--color-secondary-fixed);
+  --color-foreground: var(--color-on-background);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary-foreground: var(--color-on-secondary);
+  --color-destructive: var(--color-error);
+  --color-destructive-foreground: var(--color-on-error);
+  --color-muted: var(--color-surface-variant);
+  --color-muted-foreground: var(--color-on-surface-variant);
+  --color-accent: var(--color-secondary-container);
+  --color-accent-foreground: var(--color-on-secondary-container);
+  --color-popover: var(--color-surface-container-lowest);
+  --color-popover-foreground: var(--color-on-surface);
+  --color-card: var(--color-surface-container-lowest);
+  --color-card-foreground: var(--color-on-surface);
+
+  --radius-lg: 0.5rem;
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
+
+  --spacing-container-padding: 32px;
+  --spacing-sidebar-width: 80px;
+  --spacing-base: 8px;
+  --spacing-card-gap: 20px;
+  --spacing-gutter: 24px;
+
+  --font-metric-xl: system-ui, -apple-system, sans-serif;
+  --font-display-lg: system-ui, -apple-system, sans-serif;
+  --font-body-lg: system-ui, -apple-system, sans-serif;
+  --font-body-sm: system-ui, -apple-system, sans-serif;
+  --font-label-caps: system-ui, -apple-system, sans-serif;
+  --font-headline-md: system-ui, -apple-system, sans-serif;
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+@layer utilities {
+  :root, .dark {
+    /* 
+      学术风高级感改进版 (色彩丰富度提升版)
+      主色用普鲁士蓝，辅色增加对比度，增加橙红/森林绿作为点缀。
+    */
+    --background: 35 25% 96%;      /* 略微偏暖的纸张底色 */
+    --foreground: 215 30% 18%;     /* 深灰蓝色正文，更柔和 */
+
+    --card: 0 0% 100%;             /* 纯白卡片，突出内容 */
+    --card-foreground: 215 30% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 18%;
+
+    --primary: 206 50% 32%;        /* 饱和度稍高的藏青/海军蓝，更精神 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 20% 92%;       /* 温和的亚麻色/浅褐灰 */
+    --secondary-foreground: 215 30% 25%;
+
+    --muted: 35 15% 88%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 18 60% 55%;          /* 赤陶红/赭石色，用于醒目点缀和重要按钮 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 15% 85%;          /* 偏暖的细边框 */
+    --input: 35 15% 85%;
+    --ring: 206 50% 32%;
+
+    --radius: 0.6rem;              /* 稍微圆润一点点 */
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      "Open Sans",
+      "Helvetica Neue",
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #DDD8CF;
+    border-radius: 20px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #7A7A7A;
+  }
+}
